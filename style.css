@@ -196,3 +196,13 @@ img:not([src]), img[src=""] {
     .ads-grid { grid-template-columns: 1fr; }
     .search-container input { min-width: 0; }
 }
+@media (max-width: 700px) {
+    .form-group:has(#custom-year-select) {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+    }
+    .form-group:has(#custom-year-select) > div {
+        width: auto !important;
+        min-width: 0;
+    }
+}
