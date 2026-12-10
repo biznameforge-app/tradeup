@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeUp - התחברות והרשמה</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            max-width: 450px; /* קומפקטי ומהודק */
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: right;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 14px;
+        }
+
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            height: 48px;
+        }
+
+        .btn-auth {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-auth:hover {
+            background: #2a5298;
+        }
+
+        .toggle-text {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .toggle-link {
+            color: #1e3c72;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2 id="auth-title">התחברות למערכת 🔐</h2>
+        
+        <form id="auth-form">
+            <div class="form-group">
+                <label>אימייל</label>
+                <input type="email" id="auth-email" placeholder="name@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label>סיסמה</label>
+                <input type="password" id="auth-password" placeholder="לפחות 6 תווים" required>
+            </div>
+            
+            <button type="submit" id="btn-submit-auth" class="btn-auth">התחבר עכשיו 🚀</button>
+        </form>
+        
+        <div class="toggle-text">
+            <span id="toggle-question">אין לך חשבון חבר?</span>
+            <span id="toggle-action" class="toggle-link" onclick="toggleAuthMode()">להרשמה מהירה</span>
+        </div>
+    </div>
+
+    <!-- חיבור לתשתיות הענן שיהיו פעילות מחר -->
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="firebase-config.js"></script>
+
+    <script>
+        let isLoginMode = true;
+
+        function toggleAuthMode() {
+            const title = document.getElementById('auth-title');
+            const btn = document.getElementById('btn-submit-auth');
+            const question = document.getElementById('toggle-question');
+            const action = document.getElementById('toggle-action');
+
+            if (isLoginMode) {
+                title.innerText = "הרשמת משתמש חדש 📝";
+                btn.innerText = "צור חשבון והכנס 🚀";
+                question.innerText = "כבר רשום במערכת?";
+                action.innerText = "להתחברות";
+                isLoginMode = false;
+            } else {
+                title.innerText = "התחברות למערכת 🔐";
+                btn.innerText = "התחבר עכשיו 🚀";
+                question.innerText = "אין לך חשבון חבר?";
+                action.innerText = "להרשמה מהירה";
+                isLoginMode = true;
+            }
+        }
+    </script>
+</body>
+</html>
