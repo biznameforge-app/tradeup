@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
         opt.addEventListener('mouseleave', () => opt.style.backgroundColor = 'white');
         
         opt.addEventListener('click', (e) => {
-            const year = e.target.getAttribute('data-val');
+          const year = e.target.innerText.trim();
             hiddenInput.value = year; // מעדכן את השדה הנסתר בשביל השמירה
             selectedText.innerText = year; // משנה את הטקסט במסך
             optionsBox.style.display = 'none'; // סוגר את הרשימה
