@@ -186,3 +186,22 @@ img:not([src]), img[src=""] {
 .ad-card img[src] {
     opacity: 1;
 }
+/* 📱 קוד הזהב להתאמה מושלמת לטלפונים - שלא יהיה מקובץ בחיים! */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    .form-container {
+        padding: 20px 15px !important;
+        width: 92% !important;
+        margin: 0 auto;
+    }
+    /* הופך את 4 השדות הצפופים לשתי שורות נוחות בטלפון */
+    .form-group style, [style*="display: flex"] {
+        flex-wrap: wrap !important;
+        gap: 15px !important;
+    }
+    [style*="flex:"] {
+        flex: 1 1 45% !important; /* כל שדה יתפוס חצי מסך בסטייל */
+    }
+}
