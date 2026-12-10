@@ -30,6 +30,7 @@
     </section>
 
          <!-- המבנה הראשי: חלוקה לצד ימין (תפריט) וצד שמאל (מודעות) -->
+    <button type="button" id="cat-btn">☰ קטגוריות</button>
     <div class="main-layout">
         
         <!-- תפריט קטגוריות ימני עם תתי קטגוריות -->
@@ -96,5 +97,16 @@
     <script src="https://gstatic.com"></script>
 
     <script src="script.js"></script>
+    <script>
+document.addEventListener('click', (e) => {
+    const menu = document.querySelector('.sidebar-categories');
+    if (e.target.closest('#cat-btn')) {
+        menu.classList.toggle('open');
+    } else if (!e.target.closest('.sidebar-categories') ||
+               e.target.closest('.subcategory-list span, .sidebar-item:not(.has-sub)')) {
+        menu.classList.remove('open');
+    }
+}, true);
+</script>
 </body>
 </html>
