@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>האזור האישי VIP - TradeUp</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* המהפך המטורף - עיצוב Cyberpunk Dark VIP רק לעמוד הפרופיל! */
+        body {
+            background-color: #0b0f19 !important; /* שחור חלל עמוק */
+            color: #e2e8f0 !important;
+        }
+
+        /* סרגל ניווט כהה עם פס אדום זוהר למטה */
+        header {
+            background-color: #111827 !important;
+            border-bottom: 2px solid #ff4a5a !important;
+            box-shadow: 0 4px 25px rgba(255, 74, 90, 0.15) !important;
+        }
+
+        .logo {
+            color: #ff4a5a !important;
+            text-shadow: 0 0 10px rgba(255, 74, 90, 0.6) !important;
+        }
+
+        /* כרטיס הפרופיל הראשי - שדרוג מטורף */
+        .profile-hero {
+            background: linear-gradient(135px, #1e1b4b 0%, #0f172a 100%) !important;
+            padding: 60px 20px !important;
+            text-align: center !important;
+            border-radius: 0 0 30px 30px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+            border: 1px solid #312e81 !important;
+            border-top: none !important;
+            margin-bottom: 40px !important;
+        }
+
+        .profile-avatar {
+            font-size: 80px !important;
+            margin-bottom: 15px !important;
+            animation: neonPulse 2s infinite alternate;
+        }
+
+        .profile-hero h1 {
+            font-size: 36px !important;
+            color: #ffffff !important;
+            font-weight: 900 !important;
+            text-shadow: 0 0 15px rgba(255,255,255,0.2) !important;
+        }
+
+        /* תג משתמש זוהר */
+        .vip-tag {
+            display: inline-block !important;
+            background: linear-gradient(90deg, #ff4a5a, #a855f7) !important;
+            color: white !important;
+            padding: 6px 20px !important;
+            border-radius: 20px !important;
+            font-size: 14px !important;
+            font-weight: bold !important;
+            margin-top: 15px !important;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4) !important;
+        }
+
+        /* כותרת מדור המודעות */
+        .feed-section h2 {
+            color: #ffffff !important;
+            font-size: 26px !important;
+            margin-bottom: 25px !important;
+            border-right: 5px solid #a855f7 !important;
+            padding-right: 15px !important;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1) !important;
+        }
+
+        /* דריסת כרטיסי המודעות בתוך האזור האישי שייראו מפחיד! */
+        #my-ads-container .ad-card {
+            background: #111827 !important;
+            border: 1px solid #1f2937 !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        /* אפקט ריחוף מטורף עם מסגרת סגולה זוהרת */
+        #my-ads-container .ad-card:hover {
+            transform: translateY(-8px) scale(1.02) !important;
+            border-color: #a855f7 !important;
+            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.25) !important;
+        }
+
+        #my-ads-container .ad-card h3 {
+            color: #38bdf8 !important; /* כותרת המודעה בתכלת ניאון */
+            font-size: 19px !important;
+        }
+
+        #my-ads-container .ad-card p {
+            color: #94a3b8 !important; /* תיאור באפור קריא ונקי */
+        }
+
+        /* יישור וסידור הרקע של התמונה בכרטיס */
+        #my-ads-container .ad-card div[style*="background-color"] {
+            background-color: #0b0f19 !important;
+            border-bottom: 1px solid #1f2937 !important;
+        }
+
+        /* כפתור חזרה מעוצב */
+        .btn-back {
+            background-color: #1f2937 !important;
+            color: #ffffff !important;
+            border: 1px solid #374151 !important;
+            transition: all 0.2s !important;
+        }
+        .btn-back:hover {
+            background-color: #374151 !important;
+            color: #38bdf8 !important;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2) !important;
+        }
+
+        @keyframes neonPulse {
+            from { filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.4)); }
+            to { filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.8)); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- סרגל ניווט עליון -->
+    <header>
+        <div class="logo" onclick="window.location.href='indexTradeUp.html'" style="cursor:pointer;">TradeUp</div>
+        <nav>
+            <a href="indexTradeUp.html" class="btn-primary btn-back" style="margin-left: 10px; text-decoration: none; padding: 10px 20px; border-radius: 25px; font-weight: bold; display: inline-block;">חזרה לדף הבית 🏠</a>
+            <a href="create-ad.html" class="btn-primary" style="text-decoration: none; padding: 10px 20px; border-radius: 25px; font-weight: bold; display: inline-block;">פרסם מודעה +</a>
+        </nav>
+    </header>
+
+    <!-- פרופיל משתמש VIP מטורף -->
+    <section class="profile-hero">
+        <div class="profile-avatar">👤</div>
+      <h1 id="welcome-title">שלום, משתמש #101</h1>
+        <div class="vip-tag">PRO USER VIP</div>
+    </section>
+
+    <!-- המודעות שלי -->
+    <main class="feed-section" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; padding-bottom: 50px;">
+        <h2>המודעות הפעילות שלי</h2>
+        <div id="my-ads-container" class="ads-grid">
+            <p class="loading-text" style="color: #64748b;">טוען את המודעות שלך מהמערכת...</p>
+        </div>
+    </main>
+
+    <!-- חיבור למוח של האתר -->
+    <script src="script.js"></script>
+</body>
+</html>
