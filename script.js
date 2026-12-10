@@ -160,7 +160,7 @@ window.addEventListener('submit', function(e) {
     adsData.unshift(newAd);
     localStorage.setItem('tradeup_ads', JSON.stringify(adsData));
     alert('המודעה פורסמה בהצלחה! חוזרים לדף הבית.');
-    window.location.href = 'indexTradeUp.html';
+    window.location.href = 'index.html';
 });
 
 
