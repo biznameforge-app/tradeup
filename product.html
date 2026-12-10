@@ -199,6 +199,38 @@
             }
         });
     </script>
-    
+    <style>
+.product-image-box { padding-top: 34px; box-sizing: border-box; }
+#demo-badge { top: 6px !important; right: 8px !important;
+    padding: 3px 8px !important; font-size: 11px !important; }
+.arrow { position: absolute; top: 50%; width: 38px; height: 38px; border: none;
+    border-radius: 50%; background: rgba(0,0,0,0.55); color: white; font-size: 24px; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // תמונות נוספות לפי מספר המודעה
+    const extra = { 3: ['images/honda2.jpg', 'images/honda3.jpg'] };
+
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    const ad = adsData.find(a => a.id === id);
+    const box = document.querySelector('.product-image-box');
+    if (!ad || !box || !extra[id]) return;
+
+    const images = [ad.image, ...extra[id]];
+    let i = 0;
+    [['right', '‹', -1], ['left', '›', 1]].forEach(([side, sign, step]) => {
+        const btn = document.createElement('button');
+        btn.className = 'arrow';
+        btn.dir = 'ltr';
+        btn.textContent = side === 'right' ? '›' : sign === '›' ? '‹' : sign;
+        btn.style[side] = '8px';
+        btn.onclick = () => {
+            i = (i + step + images.length) % images.length;
+            document.getElementById('product-img').src = images[i];
+        };
+        box.appendChild(btn);
+    });
+});
+</script>
 </body>
 </html>
