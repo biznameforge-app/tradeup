@@ -185,11 +185,24 @@
             <button type="submit" class="btn-submit">פרסם מודעה ללוח עכשיו 🚀</button>
         </form>
     </div>
-    <!-- קבצי התשתית הרשמיים של גוגל פיירבייס -->
+       <!-- קבצי התשתית הרשמיים של גוגל פיירבייס -->
     <script src="https://gstatic.com"></script>
     <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="firebase-config.js"></script>
 
-    <!-- חיבור לקובץ ה-JS הראשי שלנו -->
+    <script>
+        // 🛡️ בדיקת אבטחה: אם המשתמש לא מחובר לענן, הוא נזרק מיד להרשמה!
+        document.addEventListener('DOMContentLoaded', () => {
+            firebase.auth().onAuthStateChanged((user) => {
+                if (!user) {
+                    alert("עצור חבר! כדי לפרסם מודעה בלוח עליך להירשם או להתחבר תחילה 🔐");
+                    window.location.href = "login.html"; // מטיס אותו לדף ההרשמה
+                }
+            });
+        });
+    </script>
+
     <script src="script.js"></script>
    
 </body>
