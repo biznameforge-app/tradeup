@@ -128,48 +128,45 @@
     <script src="https://gstatic.com"></script>
 
     <script src="script.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const adId = parseInt(urlParams.get('id'));
-            const ad = adsData.find(item => item.id === adId);
-            
-            if (ad) {
-                document.getElementById('product-img').src = ad.image;
-                document.getElementById('product-title').innerText = ad.title;
-                document.getElementById('product-price').innerText = ad.price;
-                document.getElementById('product-desc').innerText = ad.desc;
-                
-                if (ad.isDemo) {
-                    document.getElementById('demo-badge').style.display = 'block';
-                }
-                                // הזרקת נתוני השנתון, היד והקילומטראז' לעמוד הפנימי
-                            // הזרקת נתוני השנתון והיד
-                document.getElementById('spec-year').innerText = ad.year ? ad.year : "לא צוין";
-                document.getElementById('spec-hand').innerText = ad.hand ? ad.hand : "לא צוין";
-                
-                // פטנט הפסיק האוטומטי: בודק אם זה מספר נקי ומוסיף פסיק, או מציג דמו כרגיל!
-                if (ad.km && !isNaN(ad.km) && ad.km !== "לא צוין") {
-                    document.getElementById('spec-km').innerText = Number(ad.km).toLocaleString('he-IL') + " ק\"מ";
-                } else {
-                    document.getElementById('spec-km').innerText = ad.km ? ad.km : "לא צוין";
-                                    // חיבור דינמי ומאובטח של כפתור הוואטסאפ למספר של המוכר הספציפי!
-                           const sellerPhone = ad.phone ? ad.phone : "0500000000";
-                const cleanPhone = sellerPhone.startsWith('0') ? sellerPhone.substring(1) : sellerPhone;
-                // קוד ברזל סופי - עם קידומת ישראל 972 ולוכסן נקי לחלוטין!
-                               document.getElementById('whatsapp-btn').href = "https:" + "//" + "wa.me/972" + cleanPhone + "?text=" + encodeURIComponent("היי, אשמח לקבל פרטים בנוגע למודעה: " + ad.title);
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    const ad = adsData.find(a => a.id === id);
+    const box = document.querySelector('.product-image-box');
+    if (!ad || !box) return;
 
-                }
+    const images = [ad.image];
+    let i = 0;
 
-                const phoneNumber = "972500000000"; // פה תוכל לשים בהמשך את המספר שלך
-                const message = encodeURIComponent(`היי, הגעתי מאתר TradeUp! אני מעוניין במוצר: ${ad.title}. האם רלוונטי?`);
-                document.getElementById('whatsapp-link').href = `https://wa.me{phoneNumber}?text=${message}`;
-                document.title = `${ad.title} - TradeUp`;
-            } else {
-                document.querySelector('.product-container').innerHTML = '<p style="padding:50px; text-align:center; font-size:20px; font-weight:bold;">המודעה לא נמצאה.</p>';
+    function addArrow(side, sign, step) {
+        const btn = document.createElement('button');
+        btn.className = 'arrow';
+        btn.dir = 'ltr';
+        btn.textContent = sign;
+        btn.style[side] = '8px';
+        btn.onclick = () => {
+            i = (i + step + images.length) % images.length;
+            document.getElementById('product-img').src = images[i];
+        };
+        box.appendChild(btn);
+    }
+
+    function findNext(n) {
+        const src = ad.image.replace(/\.(\w+)$/, '-' + n + '.$1');
+        const test = new Image();
+        test.onload = () => {
+            images.push(src);
+            if (n === 2) {
+                addArrow('right', '›', -1);
+                addArrow('left', '‹', 1);
             }
-        });
-    </script>
+            findNext(n + 1);
+        };
+        test.src = src;
+    }
+    findNext(2);
+});
+</script>
     <style>
 .product-image-box { padding-top: 34px; box-sizing: border-box; }
 #demo-badge { top: 6px !important; right: 8px !important;
