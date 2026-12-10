@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרסום מודעה חדשה - TradeUp</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* עיצוב ייחודי ונקי לטופס הפרסום */
+        .form-container {
+            max-width: 680px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: right;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1e3c72;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+                    /* פטנט שמכריח את הדפדפת של השנתון להיפתח תמיד כלפי מטה ונותן לה סטייל מטורף */
+        select#ad-year {
+            appearance: none; /* מנקה את החץ המכוער הישן של הדפדפן */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg fill='%231e3c72' height='24' viewBox='0 0 24 24' width='24' xmlns='http://w3.org'><path d='M7 10l5 5 5-5z'/></svg>"); /* מוסיף חץ יפה ומודרני */
+            background-repeat: no-repeat;
+            background-position: left 12px center;
+            background-size: 18px;
+            cursor: pointer;
+        }
+
+        }
+        .form-group textarea {
+            resize: vertical;
+            height: 100px;
+        }
+        .btn-submit {
+            background-color: #ff4a5a;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #e03e4d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- סרגל ניווט עליון -->
+    <header>
+        <div class="logo" onclick="window.location.href='indexTradeUp.html'" style="cursor:pointer;">TradeUp</div>
+        <nav>
+            <a href="indexTradeUp.html" class="btn-primary" style="background-color: #2a5298;">חזרה לדף הבית</a>
+        </nav>
+    </header>
+
+    <!-- טופס הוספת מודעה -->
+    <div class="form-container">
+        <h2 style="margin-bottom: 25px; color: #1e3c72; border-bottom: 2px solid #f4f6f9; padding-bottom: 10px;">פרסם מודעה חדשה בלוח</h2>
+        
+        <form id="new-ad-form">
+            <div class="form-group">
+                <label for="ad-title">כותרת המודעה</label>
+                <input type="text" id="ad-title" placeholder="לדוגמה: קאיה ספורטאז" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ad-category">קטגוריה</label>
+                <select id="ad-category" required>
+                    <option value="cars">🚗 רכבים פרטיים</option>
+                    <option value="motorcycles">🏍️ אופנועים</option>
+                    <option value="scooters">🛵 קטנועים</option>
+                    <option value="realestate-sell">🏠 נדל"ן למכירה</option>
+                    <option value="realestate-rent">🏢 נדל"ן להשכרה</option>
+                    <option value="electronics">💻 סלולר ומחשבים</option>
+                    <option value="furniture">🛋️ ריהוט לבית ולגינה</option>
+                    <option value="pets">🐾 חיות מחמד</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ad-price">מחיר המודעה</label>
+                <input type="text" id="ad-price" placeholder="לדוגמה: 35,000 ₪" required>
+            </div>
+                      <!-- שדות רכב ומפרט מקצועיים עם דפדפת חכמה שקופצת תמיד למטה! -->
+                       <!-- שדות רכב ומפרט מקצועיים - גרסה מאובטחת ומיושרת קומפלט! -->
+            
+                <div class="form-group" style="display: flex; gap: 15px; width: 100%; box-sizing: border-box; align-items: flex-end;">
+                
+                <!-- שנתון - מורחב ומרווח -->
+                <div style="flex: 1; min-width: 0; position: relative;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #1e3c72;">שנתון</label>
+                    <input type="hidden" id="ad-year" value="">
+                    <div id="custom-year-select" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; background-color: white; cursor: pointer; position: relative; text-align: right; user-select: none; box-sizing: border-box; height: 48px; display: flex; align-items: center; justify-content: space-between;">
+                        <span id="selected-year-text">בחר שנה</span>
+                        <span style="color: #1e3c72; font-size: 12px;">▼</span>
+                    </div>
+                    
+                    <!-- רשימת השנים הסודית -->
+                    <div id="custom-year-options" style="display: none; position: absolute; top: 100%; right: 0; left: 0; background: white; border: 1px solid #cbd5e1; border-radius: 6px; margin-top: 4px; max-height: 200px; overflow-y: auto; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.1); box-sizing: border-box;">
+                        <div class="year-opt" data-val="2027" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2027</div>
+                        <div class="year-opt" data-val="2026" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2026</div>
+                        <div class="year-opt" data-val="2025" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2025</div>
+                        <div class="year-opt" data-val="2024" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2024</div>
+                        <div class="year-opt" data-val="2023" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2023</div>
+                        <div class="year-opt" data-val="2022" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2022</div>
+                        <div class="year-opt" data-val="2021" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2021</div>
+                        <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2020</div>
+                         <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2019</div>
+                          <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2018</div>
+                           <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2017</div>
+                            <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2016</div>
+                             <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2015</div>
+                              <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2014</div>
+                               <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2013</div>
+                                <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2012</div>
+                                 <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2011</div>
+                                  <div class="year-opt" data-val="2020" style="padding: 10px; cursor: pointer; text-align: right; color: #334155;">2010</div>
+                    </div>
+                </div>
+
+                <!-- שדה יד - מורחב -->
+                <div style="flex: 0.8; min-width: 0;">
+                    <label for="ad-hand" style="display: block; margin-bottom: 8px; font-weight: bold; color: #1e3c72;">יד</label>
+                    <input type="text" id="ad-hand" placeholder="לדוגמה: 01" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; box-sizing: border-box; height: 48px;">
+                </div>
+
+                <!-- שדה קילומטראז' - מורחב -->
+                <div style="flex: 1.2; min-width: 0;">
+                    <label for="ad-km" style="display: block; margin-bottom: 8px; font-weight: bold; color: #1e3c72;">קילומטראז'</label>
+                    <input type="text" id="ad-km" placeholder="לדוגמה: 150,000" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; box-sizing: border-box; height: 48px;">
+                </div>
+
+                <!-- מספר טלפון - מכווץ ומקובע בדיוק ברוחב הנכון של מספר שלא יימתח סתם -->
+                <div style="width: 190px; flex-shrink: 0;">
+                    <label for="ad-phone" style="display: block; margin-bottom: 8px; font-weight: bold; color: #1e3c72;"> הקלד מספר טלפון  </label>
+                    <input type="text" id="ad-phone" placeholder="לדוגמה: 0501234567" style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; box-sizing: border-box; height: 48px;">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="ad-image">העלה תמונה  </label>
+                <select id="ad-image">
+                    <option value="images/mt07.jpg">🏍️ תמונת אופנוע </option>
+                    <option value="images/ps5.jpg">🎮 תמונת סוני </option>
+                    <option value="images/husky.jpg">🐾 תמונת אסקי</option>
+                    <option value="images/cars.jpg">🚗 תמונת מכונית </option>
+                    <option value="images/realestate.jpg">🏠 תמונת דירה </option>
+                    <option value="images/furniture.jpg">🛋️ תמונת ספה </option>
+                </select>
+            </div>
+            <!-- שורת תיאור מוצר עם פטנט יישור פרימיום במקביל! -->
+            <div class="form-group">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; width: 100%;">
+                    <label for="ad-desc" style="margin: 0; font-weight: bold; color: #1e3c72;">תיאור המוצר</label>
+                    <small style="color: #64748b; font-size: 13px; font-weight: normal;">מקסימום 450 תווים</small>
+                </div>
+                <textarea id="ad-desc" placeholder="פרט כמה שיותר על המוצר, קילומטראז' מצב מכני, וכדומה..." required maxlength="450"></textarea>
+            </div>
+
+
+            <button type="submit" class="btn-submit">פרסם מודעה ללוח עכשיו 🚀</button>
+        </form>
+    </div>
+    <!-- קבצי התשתית הרשמיים של גוגל פיירבייס -->
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+
+    <!-- חיבור לקובץ ה-JS הראשי שלנו -->
+    <script src="script.js"></script>
+   
+</body>
+</html>

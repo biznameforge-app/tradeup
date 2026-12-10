@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרטי המודעה - TradeUp</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+            text-align: right;
+        }
+        .product-image-box {
+            width: 100%;
+            height: 480px;
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .product-image-box img {
+            width: 100%;
+            height: 100%;
+           object-fit: cover;
+
+        }
+        .product-details {
+            padding: 30px;
+        }
+        .product-title {
+            font-size: 28px;
+            color: #1e3c72;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .product-price {
+            font-size: 32px;
+            color: #000000;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+        .product-desc-box {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border-right: 4px solid #1e3c72;
+            margin-bottom: 30px;
+            font-size: 16px;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+        }
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="window.location.href='indexTradeUp.html'" style="cursor:pointer;">TradeUp</div>
+        <nav>
+            <a href="indexTradeUp.html" class="btn-primary" style="background-color: #2a5298;">חזרה ללוח מודעות 🏠</a>
+        </nav>
+    </header>
+
+    <div class="product-container">
+        <div class="product-image-box">
+            <div id="demo-badge" style="display:none; position: absolute; top: 15px; right: 15px; background-color: rgba(15, 23, 42, 0.8); color: #ffffff; padding: 6px 12px; font-size: 13px; font-weight: bold; border-radius: 6px; z-index: 10;">"מודעת דמה"</div>
+            <img id="product-img" src="" alt="">
+        </div>
+        
+        <div class="product-details">
+            <h1 id="product-title" class="product-title">טוען כותרת...</h1>
+            <div id="product-price" class="product-price">00 ₪</div>
+                        <!-- שורת מפרט רכב/מוצר מעוצבת כמו יד 2 -->
+            <div id="car-specs-box" style="display: flex; gap: 15px; margin-bottom: 25px;">
+                <div style="background: #f8fafc; padding: 10px 20px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center; flex: 1;">
+                    <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">שנתון</div>
+                    <div id="spec-year" style="font-size: 16px; font-weight: bold; color: #1e3c72;">-</div>
+                </div>
+                <div style="background: #f8fafc; padding: 10px 20px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center; flex: 1;">
+                    <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">יד</div>
+                    <div id="spec-hand" style="font-size: 16px; font-weight: bold; color: #1e3c72;">-</div>
+                </div>
+                <div style="background: #f8fafc; padding: 10px 20px; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center; flex: 1;">
+                    <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">קילומטראז'</div>
+                    <div id="spec-km" style="font-size: 16px; font-weight: bold; color: #1e3c72;">-</div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 10px; color: #1e3c72;">תיאור המוצר:</h3>
+            <div id="product-desc" class="product-desc-box">טוען תיאור...</div>
+            
+            <a id="whatsapp-btn" href="#" target="_blank" class="btn-whatsapp">
+                💬 שליחת הודעה ישירה למוכר בוואטסאפ
+            </a>
+        </div>
+    </div>
+    <!-- קבצי התשתית הרשמיים של גוגל פיירבייס -->
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const adId = parseInt(urlParams.get('id'));
+            const ad = adsData.find(item => item.id === adId);
+            
+            if (ad) {
+                document.getElementById('product-img').src = ad.image;
+                document.getElementById('product-title').innerText = ad.title;
+                document.getElementById('product-price').innerText = ad.price;
+                document.getElementById('product-desc').innerText = ad.desc;
+                
+                if (ad.isDemo) {
+                    document.getElementById('demo-badge').style.display = 'block';
+                }
+                                // הזרקת נתוני השנתון, היד והקילומטראז' לעמוד הפנימי
+                            // הזרקת נתוני השנתון והיד
+                document.getElementById('spec-year').innerText = ad.year ? ad.year : "לא צוין";
+                document.getElementById('spec-hand').innerText = ad.hand ? ad.hand : "לא צוין";
+                
+                // פטנט הפסיק האוטומטי: בודק אם זה מספר נקי ומוסיף פסיק, או מציג דמו כרגיל!
+                if (ad.km && !isNaN(ad.km) && ad.km !== "לא צוין") {
+                    document.getElementById('spec-km').innerText = Number(ad.km).toLocaleString('he-IL') + " ק\"מ";
+                } else {
+                    document.getElementById('spec-km').innerText = ad.km ? ad.km : "לא צוין";
+                                    // חיבור דינמי ומאובטח של כפתור הוואטסאפ למספר של המוכר הספציפי!
+                           const sellerPhone = ad.phone ? ad.phone : "0500000000";
+                const cleanPhone = sellerPhone.startsWith('0') ? sellerPhone.substring(1) : sellerPhone;
+                // קוד ברזל סופי - עם קידומת ישראל 972 ולוכסן נקי לחלוטין!
+                               document.getElementById('whatsapp-btn').href = "https:" + "//" + "wa.me/972" + cleanPhone + "?text=" + encodeURIComponent("היי, אשמח לקבל פרטים בנוגע למודעה: " + ad.title);
+
+                }
+
+                const phoneNumber = "972500000000"; // פה תוכל לשים בהמשך את המספר שלך
+                const message = encodeURIComponent(`היי, הגעתי מאתר TradeUp! אני מעוניין במוצר: ${ad.title}. האם רלוונטי?`);
+                document.getElementById('whatsapp-link').href = `https://wa.me{phoneNumber}?text=${message}`;
+                document.title = `${ad.title} - TradeUp`;
+            } else {
+                document.querySelector('.product-container').innerHTML = '<p style="padding:50px; text-align:center; font-size:20px; font-weight:bold;">המודעה לא נמצאה.</p>';
+            }
+        });
+    </script>
+    
+</body>
+</html>
