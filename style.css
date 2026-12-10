@@ -206,3 +206,17 @@ img:not([src]), img[src=""] {
         min-width: 0;
     }
 }
+#cat-btn { display: none; }
+
+@media (max-width: 700px) {
+    #cat-btn {
+        display: block; margin: 10px 12px; padding: 10px 18px;
+        border: 1px solid #ccc; border-radius: 20px; font-weight: bold;
+    }
+    .sidebar-categories {
+        position: fixed; top: 0; bottom: 0; right: -280px;
+        width: 260px; overflow-y: auto; z-index: 1000;
+        visibility: hidden; transition: 0.3s;
+    }
+    .sidebar-categories.open { right: 0; visibility: visible; }
+}
