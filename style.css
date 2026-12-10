@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fffbfb;
+    color: #333;
+}
+
+header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.btn-primary {
+    background-color: #ff4a5a;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #e03e4d;
+}
+
+.hero-search {
+    background: linear-gradient(135px, #1e3c72 0%, #2a5298 100%);
+    color: rgb(76, 1, 1);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-search h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-container button {
+    background-color: #ff4a5a;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* סידור המסך: תפריט מימין, תוכן משמאל */
+.main-layout {
+    display: flex;
+    max-width: 1300px;
+    margin: 30px auto;
+    gap: 30px;
+    padding: 0 20px;
+    direction: rtl; /* מוודא שהכל מיושר לימין */
+}
+
+/* עיצוב תפריט צד ימין */
+.sidebar-categories {
+    width: 280px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    padding: 15px 0;
+    align-self: flex-start;
+    text-align: right;
+}
+
+.sidebar-item {
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+}
+
+.sidebar-item:hover {
+    background-color: #f8fafc;
+    color: #ff4a5a;
+}
+
+/* קו מפריד שחור/כהה דק בין הקטגוריות */
+.sidebar-border {
+    height: 1px;
+    background-color: #1a1a1a;
+    margin: 5px 20px;
+}
+
+/* רשימת תת קטגוריות - מוסתרות כברירת מחדל */
+.subcategory-list {
+    display: none;
+    flex-direction: column;
+    background-color: #f8fafc;
+    margin-top: 10px;
+    border-radius: 6px;
+    padding: 5px 10px;
+}
+
+/* הצגת תת קטגוריות רק במעבר עכבר */
+.sidebar-item:hover .subcategory-list {
+    display: flex;
+}
+
+.subcategory-list span {
+    padding: 8px 15px;
+    font-size: 14px;
+    color: #555;
+    font-weight: normal;
+    transition: color 0.2s;
+    display: block;
+}
+
+.subcategory-list span:hover {
+    color: #ff4a5a;
+    font-weight: bold;
+}
+
+/* עיצוב פיד המודעות בצד שמאל */
+.feed-section {
+    flex: 1;
+    text-align: right;
+}
+
+.feed-section h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.ads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.loading-text {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #777;
+    font-size: 16px;
+}
+
+img:not([src]), img[src=""] {
+    opacity: 0;
+}
+
+.ad-card img {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.ad-card img[src] {
+    opacity: 1;
+}
