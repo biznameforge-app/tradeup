@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+
+<html lang="he" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TradeUp - התחברות והרשמה</title>
+
+    <style>
+
+
+:root {
+
+    --accent: #3988ff;
+
+    --accent-light: #62b5ff;
+
+    --text: #f5f7fb;
+
+    --muted: #aab5c6;
+
+}
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    min-height: 100%;
+
+}
+
+body {
+
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+
+    margin: 0;
+
+    padding: 30px 18px;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow-x: hidden;
+
+  background:
+
+    linear-gradient(
+
+        110deg,
+
+        rgba(3, 9, 19, .78),
+
+        rgba(5, 15, 30, .48),
+
+        rgba(3, 9, 19, .78)
+
+    ),
+
+    #07111f;
+
+color: var(--text);
+
+    color: var(--text);
+
+}
+
+/* Soft cinematic lighting */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 15% 25%,
+
+            rgba(35, 126, 255, .23),
+
+            transparent 38%
+
+        ),
+
+        radial-gradient(
+
+            ellipse at 85% 75%,
+
+            rgba(0, 190, 255, .13),
+
+            transparent 35%
+
+        );
+
+    animation: ambient-light 12s ease-in-out infinite alternate;
+
+}
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+
+        linear-gradient(
+
+            0deg,
+
+            rgba(2, 7, 15, .55),
+
+            transparent 45%,
+
+            rgba(2, 7, 15, .2)
+
+        );
+
+}
+
+/* Main glass card */
+
+.login-container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 450px;
+
+    padding: 42px 38px;
+
+    text-align: center;
+
+
+    background: rgba(7, 17, 32, .70);
+
+    border: 1px solid rgba(175, 210, 255, .23);
+
+    border-radius: 20px;
+
+
+    box-shadow:
+
+        0 30px 90px rgba(0, 0, 0, .48),
+
+        0 0 45px rgba(35, 126, 255, .10),
+
+        inset 0 1px rgba(255, 255, 255, .12);
+
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+
+    animation: card-appear .8s ease both;
+
+}
+
+.login-container::before {
+
+    content: "TRADEUP";
+
+    display: block;
+
+    margin-bottom: 24px;
+
+    color: white;
+
+    font-size: 23px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    text-shadow: 0 0 24px rgba(57, 136, 255, .55);
+
+}
+
+.login-container::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 20%;
+
+    width: 60%;
+
+    height: 1px;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        var(--accent-light),
+
+        transparent
+
+    );
+
+}
+
+.login-container h2 {
+
+    color: var(--text);
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    margin: 0 0 30px;
+
+}
+
+.form-group {
+
+    margin-bottom: 21px;
+
+    text-align: right;
+
+    width: 100%;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #dce6f5;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+}
+
+input[type="email"],
+
+input[type="password"],
+
+#auth-password {
+
+    width: 100%;
+
+    height: 52px;
+
+    padding: 13px 15px;
+
+    border: 1px solid rgba(185, 205, 235, .23);
+
+    border-radius: 9px;
+
+    background: rgba(3, 10, 20, .65);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    transition: .25s ease;
+
+}
+
+input:focus {
+
+    outline: none;
+
+    border-color: var(--accent);
+
+    background: rgba(5, 18, 36, .9);
+
+    box-shadow: 0 0 0 3px rgba(57, 136, 255, .14);
+
+}
+
+input::placeholder {
+
+    color: #8d9bb0;
+
+}
+
+.btn-auth {
+
+    width: 100%;
+
+    min-height: 53px;
+
+    margin-top: 12px;
+
+    border: 1px solid rgba(115, 180, 255, .45);
+
+    border-radius: 9px;
+
+    background: linear-gradient(110deg, #1766d5, #328fff);
+
+    color: white !important;
+
+    -webkit-text-fill-color: white;
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(30, 112, 255, .2);
+
+    transition: .25s ease;
+
+}
+
+.btn-auth:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 32px rgba(30, 112, 255, .38);
+
+    filter: brightness(1.12);
+
+}
+
+.btn-auth:active {
+
+    transform: scale(.98);
+
+}
+
+.btn-auth:disabled {
+
+    opacity: .65;
+
+    cursor: wait;
+
+}
+
+.toggle-text {
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+.toggle-link {
+
+    display: inline-block;
+
+    margin-right: 5px;
+
+    color: var(--accent-light);
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.toggle-link:hover {
+
+    color: white;
+
+    text-shadow: 0 0 12px var(--accent);
+
+}
+
+.forgot-password {
+    display: block;
+    margin: -10px 0 18px;
+    color: #62b5ff;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.forgot-password:hover {
+    color: #ffffff;
+}
+
+@keyframes card-appear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes ambient-light {
+
+    from {
+
+        opacity: .65;
+
+        transform: scale(1);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1.08);
+
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    body {
+
+        padding: 18px 14px;
+
+        background-attachment: scroll;
+
+    }
+
+
+    .login-container {
+
+        padding: 34px 23px;
+
+    }
+
+
+    .login-container h2 {
+
+        font-size: 24px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <div class="login-container">
+
+        <h2 id="auth-title">התחברות למערכת 🔐</h2>
+
+
+        <form id="auth-form">
+
+            <div class="form-group">
+
+                <label>אימייל</label>
+
+                <input type="email" id="auth-email" placeholder="name@example.com" required>
+
+            </div>
+
+
+           <div class="form-group">
+
+    <label>סיסמה</label>
+
+    <div style="position: relative;">
+
+        <input type="password" id="auth-password"
+
+               placeholder="לפחות 6 תווים" required
+
+               style="padding-left: 55px;">
+
+
+        <button type="button"
+
+                onclick="togglePasswordVisibility()"
+
+                style="position:absolute; left:10px; top:50%;
+
+                       transform:translateY(-50%);
+
+                       border:none; background:transparent;
+
+                       cursor:pointer; font-size:19px;">
+
+            👁️
+
+        </button>
+
+    </div>
+
+</div>
+
+
+            <button type="submit" id="btn-submit-auth" class="btn-auth">התחבר עכשיו 🚀</button>
+
+        </form>
+
+
+        <div class="toggle-text">
+
+            <span id="toggle-question">אין לך חשבון חבר?</span>
+
+            <span id="toggle-action" class="toggle-link" onclick="toggleAuthMode()">להרשמה מהירה</span>
+
+        </div>
+
+        <a id="forgot-password-link" class="forgot-password" role="button" tabindex="0">
+            שכחתי סיסמה
+        </a>
+
+    </div>
+
+
+    <!-- Firebase SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="firebase-config.js"></script>
+<script src="script.js"></script>
+
+
+    <script>
+
+    let isLoginMode = true;
+
+
+// מעבר בין התחברות להרשמה
+
+function toggleAuthMode() {
+
+    const title = document.getElementById('auth-title');
+
+    const btn = document.getElementById('btn-submit-auth');
+
+    const question = document.getElementById('toggle-question');
+
+    const action = document.getElementById('toggle-action');
+
+
+    if (isLoginMode) {
+
+        title.innerText = "הרשמת משתמש חדש 📝";
+
+        btn.innerText = "צור חשבון והכנס 🚀";
+
+        question.innerText = "כבר רשום במערכת?";
+
+        action.innerText = "להתחברות";
+
+        isLoginMode = false;
+
+    } else {
+
+        title.innerText = "התחברות למערכת 🔐";
+
+        btn.innerText = "התחבר עכשיו 🚀";
+
+        question.innerText = "אין לך חשבון חבר?";
+
+        action.innerText = "להרשמה מהירה";
+
+        isLoginMode = true;
+
+    }
+
+}
+
+
+// חיבור טופס ההתחברות ל-Firebase
+
+document.getElementById('auth-form').addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+
+    const email = document.getElementById('auth-email').value.trim();
+
+    const password = document.getElementById('auth-password').value;
+
+    const btn = document.getElementById('btn-submit-auth');
+
+
+    btn.disabled = true;
+
+    btn.innerText = "מתחבר...";
+
+
+    try {
+
+        if (isLoginMode) {
+
+            await firebase.auth().signInWithEmailAndPassword(email, password);
+
+      } else {
+
+    const credential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+
+    const user = credential.user;
+
+
+    await firebase.firestore().collection('users').doc(user.uid).set({
+
+        uid: user.uid,
+
+        email: user.email,
+
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+
+    });
+
+}
+
+
+        window.location.href = "index.html";
+
+
+    } catch (error) {
+
+        const messages = {
+
+            "auth/email-already-in-use": "כתובת האימייל כבר רשומה במערכת.",
+
+            "auth/invalid-email": "כתובת האימייל אינה תקינה.",
+
+            "auth/weak-password": "הסיסמה חלשה מדי. יש להשתמש בלפחות 6 תווים.",
+
+            "auth/user-not-found": "לא נמצא חשבון עם האימייל הזה.",
+
+            "auth/wrong-password": "הסיסמה שגויה.",
+
+            "auth/invalid-credential": "פרטי ההתחברות שגויים.",
+
+            "auth/too-many-requests": "יותר מדי ניסיונות. נסה שוב מאוחר יותר.",
+
+            "auth/network-request-failed": "בעיית חיבור לאינטרנט."
+
+        };
+
+
+showTradeUpNotification(messages[error.code] || "אירעה שגיאה. נסה שוב.", "error");
+
+        btn.disabled = false;
+
+        btn.innerText = isLoginMode ? "התחבר עכשיו 🚀" : "צור חשבון והכנס 🚀";
+
+    }
+
+});
+
+    </script>
+
+<script>
+
+function togglePasswordVisibility() {
+
+    const password = document.getElementById('auth-password');
+
+    password.type = password.type === 'password' ? 'text' : 'password';
+
+}
+
+async function sendPasswordReset() {
+    const emailInput = document.getElementById('auth-email');
+    const email = emailInput ? emailInput.value.trim() : '';
+
+    if (!email) {
+        showTradeUpNotification('הזן תחילה את כתובת האימייל ושחזור הסיסמה.', 'error');
+        emailInput?.focus();
+        return;
+    }
+
+    try {
+        await firebase.auth().sendPasswordResetEmail(email);
+        showTradeUpNotification('נשלח אימייל לשחזור הסיסמה אם החשבון קיים.', 'success');
+    } catch (error) {
+        const message = error.code === 'auth/invalid-email'
+            ? 'כתובת האימייל אינה תקינה.'
+            : 'לא הצלחנו לשלוח בקשת שחזור.';
+        showTradeUpNotification(message, 'error');
+    }
+}
+
+const forgotPasswordLink = document.getElementById('forgot-password-link');
+if (forgotPasswordLink) {
+    forgotPasswordLink.addEventListener('click', sendPasswordReset);
+    forgotPasswordLink.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            sendPasswordReset();
+        }
+    });
+}
+
+</script>
+
+
+</body>
+</html>

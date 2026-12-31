@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="he" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="TradeUp - לוח מודעות לקנייה ומכירה של רכבים, נדל״ן, מוצרי חשמל ועוד.">
+
+    <meta name="theme-color" content="#1e3c72">
+
+    <title>TradeUp - לוח קנייה ומכירה</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="home-page">
+
+    <header>
+
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+
+            TradeUp
+
+        </div>
+        <footer style="max-width:1400px;margin:30px auto;padding:20px 25px;text-align:center;color:#64748b;">
+            <a href="privacy.html">פרטיות</a>
+            <span aria-hidden="true"> · </span>
+            <a href="terms.html">תנאי שימוש</a>
+            <span aria-hidden="true"> · </span>
+            <a href="support.html">תמיכה</a>
+        </footer>
+
+        <nav>
+
+            <a href="profile.html" class="btn-primary"
+               style="background-color:#2a5298; margin-left:10px;">
+
+                אזור אישי 👤
+
+            </a>
+
+            <a href="create-ad.html" class="btn-primary">
+
+                פרסם מודעה +
+
+            </a>
+            <a href="pricing.html" class="btn-primary"
+   style="background: linear-gradient(135deg, #d4af37, #f5d76e); color: #241900; margin-left:10px;">
+
+    חבילות ושדרוגים 👑
+
+</a>
+
+            <a href="login.html" class="btn-primary">
+
+                התחברות
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <section class="hero-search">
+
+        <h1>מה אתה מחפש היום?</h1>
+        <p class="hero-subtitle">מצאו רכבים, נדל״ן, אלקטרוניקה ועוד אצל מוכרים אמיתיים</p>
+
+        <div class="search-container">
+
+            <input
+
+                type="search"
+
+                id="main-search"
+
+                placeholder="חפש רכב, דירה, אופנוע או כל דבר אחר..."
+
+                aria-label="חיפוש מודעות"
+
+            >
+
+            <button type="button" id="search-button">
+
+                חפש
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="ad-filters" aria-label="סינון מודעות">
+        <label>
+            קטגוריה
+            <select id="filter-category">
+                <option value="all">כל הקטגוריות</option>
+                <option value="cars">רכבים</option>
+                <option value="motorcycles">אופנועים</option>
+                <option value="scooters">קטנועים</option>
+                <option value="atv">טרקטורונים</option>
+                <option value="boats">סירות</option>
+                <option value="car-parts">חלקי חילוף</option>
+                <option value="realestate-sell">נדל״ן למכירה</option>
+                <option value="realestate-rent">נדל״ן להשכרה</option>
+                <option value="commercial">נדל״ן מסחרי</option>
+                <option value="appliances">מוצרי חשמל</option>
+                <option value="electronics">אלקטרוניקה</option>
+                <option value="phones">טלפונים</option>
+                <option value="furniture">ריהוט</option>
+                <option value="fashion">אופנה</option>
+                <option value="pets">בעלי חיים</option>
+                <option value="sports">ספורט</option>
+                <option value="tools">כלי עבודה</option>
+                <option value="games">משחקים</option>
+                <option value="jobs">דרושים</option>
+                <option value="services">שירותים</option>
+                <option value="lessons">לימודים</option>
+                <option value="business">עסקים</option>
+                <option value="other">שונות</option>
+                <option value="secondhand">יד שנייה כללי</option>
+            </select>
+        </label>
+        <label>
+            עיר
+            <input id="filter-city" type="search" placeholder="סנן לפי עיר">
+        </label>
+        <label>
+            מחיר מינימלי
+            <input id="filter-min-price" type="text" inputmode="numeric" placeholder="0">
+        </label>
+        <label>
+            מחיר מקסימלי
+            <input id="filter-max-price" type="text" inputmode="numeric" placeholder="ללא הגבלה">
+        </label>
+        <button type="button" id="clear-ad-filters" class="clear-filters-btn">נקה סינון</button>
+    </section>
+
+
+<section class="category-navigation">
+
+    <div class="category-menu-item"
+         onclick="filterCategory('all')">
+
+        <span>🌐</span>
+
+        <span>כל הלוח</span>
+
+    </div>
+
+    <div class="category-menu-item has-dropdown">
+
+        <span>🚗</span>
+
+        <span>רכבים ודו-גלגלי</span>
+
+        <div class="category-dropdown">
+
+            <span onclick="event.stopPropagation(); filterCategory('cars')">רכבים פרטיים</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('cars')">מסחריות ומשאיות</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('motorcycles')">אופנועים</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('scooters')">קטנועים</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('atv')">טרקטורונים ושטח</span>
+
+        </div>
+
+    </div>
+
+    <div class="category-menu-item has-dropdown">
+
+        <span>🏠</span>
+
+        <span>נדל״ן ומגורים</span>
+
+        <div class="category-dropdown">
+
+            <span onclick="event.stopPropagation(); filterCategory('realestate-sell')">נדל״ן למכירה</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('realestate-rent')">נדל״ן להשכרה</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('realestate-commercial')">נדל״ן מסחרי</span>
+
+        </div>
+
+    </div>
+
+    <div class="category-menu-item has-dropdown">
+
+        <span>📦</span>
+
+        <span>לבית ולגן</span>
+
+        <div class="category-dropdown">
+
+            <span onclick="event.stopPropagation(); filterCategory('electronics')">סלולר ומחשבים</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('appliances')">מוצרי חשמל</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('furniture')">ריהוט וגינה</span>
+
+            <span onclick="event.stopPropagation(); filterCategory('secondhand')">יד שנייה כללי</span>
+
+        </div>
+
+    </div>
+
+    <div class="category-menu-item"
+         onclick="filterCategory('fashion')">
+
+        <span>👟</span>
+
+        <span>אופנה וביגוד</span>
+
+    </div>
+
+    <div class="category-menu-item"
+         onclick="filterCategory('pets')">
+
+        <span>🐾</span>
+
+        <span>חיות מחמד</span>
+
+    </div>
+
+    <div class="category-menu-item"
+         onclick="filterCategory('jobs')">
+
+        <span>💼</span>
+
+        <span>דרושים ועבודה</span>
+
+    </div>
+
+</section>
+
+<div class="main-layout">
+
+    <main class="feed-section">
+
+        <h2>מודעות אחרונות</h2>
+
+        <div id="ads-container" class="ads-grid" aria-live="polite">
+
+            <p class="loading-text">טוען מודעות...</p>
+
+        </div>
+        <button type="button" id="load-more-ads" class="load-more-btn" hidden>
+            טען מודעות נוספות
+        </button>
+
+    </main>
+
+</div>
+
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

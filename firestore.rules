@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin'
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    match /ads/{adId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.category is string
+        && request.resource.data.priceNumber is number
+        && request.resource.data.get('isPremium', false) == false
+        && request.resource.data.get('isDemo', false) == false;
+      allow update: if signedIn()
+        && (
+          (resource.data.userId == request.auth.uid
+            && request.resource.data.userId == request.auth.uid
+            && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['isPremium', 'isDemo']))
+          || isAdmin()
+        );
+      allow delete: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if isAdmin();
+    }
+
+    match /privateAdData/{adId} {
+      allow read: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.adId == adId
+        && request.resource.data.licenseNumber is string
+        && existsAfter(/databases/$(database)/documents/ads/$(adId))
+        && getAfter(/databases/$(database)/documents/ads/$(adId)).data.userId == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.adId == adId
+        && (!('licenseNumber' in request.resource.data)
+          || request.resource.data.licenseNumber is string);
+      allow delete: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    match /admins/{adminId} {
+      allow read: if signedIn() && request.auth.uid == adminId;
+      allow write: if false;
+    }
+
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.adId is string;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /conversations/{conversationId} {
+      allow read: if signedIn()
+        && request.auth.uid in resource.data.participants;
+      allow create: if signedIn()
+        && request.resource.data.adId is string
+        && exists(/databases/$(database)/documents/ads/$(request.resource.data.adId))
+        && request.resource.data.buyerId == request.auth.uid
+        && request.resource.data.sellerId
+          == get(/databases/$(database)/documents/ads/$(request.resource.data.adId)).data.userId
+        && request.resource.data.buyerId != request.resource.data.sellerId
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && request.resource.data.participants.hasAll([
+          request.resource.data.buyerId,
+          request.resource.data.sellerId
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.updatedAt == request.time;
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.participants
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['title', 'updatedAt'])
+        && request.resource.data.participants == resource.data.participants
+        && request.resource.data.title is string
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+
+      match /messages/{messageId} {
+        allow read: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants;
+        allow create: if signedIn()
+          && request.resource.data.senderId == request.auth.uid
+          && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participants
+          && request.resource.data.keys().hasOnly(['text', 'senderId', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

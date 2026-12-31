@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>השיחות והודעות - TradeUp</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">TradeUp</div>
+        <nav>
+            <a href="profile.html" class="btn-primary">אזור אישי</a>
+            <a href="index.html" class="btn-primary">חזרה לדף הבית</a>
+        </nav>
+    </header>
+    <main class="messages-page" style="max-width:1200px;margin:35px auto;padding:0 20px 50px;">
+        <h1 style="margin-bottom:22px;color:#172554;">כל השיחות והודעות</h1>
+        <div class="messages-layout">
+            <aside id="conversation-list" class="conversation-list">
+                <p class="loading-text">טוען שיחות...</p>
+            </aside>
+            <section class="conversation-thread">
+                <header id="conversation-thread-title">בחרו שיחה</header>
+                <div id="conversation-thread-messages" class="conversation-thread-messages"></div>
+                <form id="conversation-send-form" class="conversation-send-form">
+                    <input id="conversation-send-input" type="text" maxlength="500" placeholder="כתבו הודעה..." disabled>
+                    <button type="submit" disabled>שלח</button>
+                </form>
+            </section>
+        </div>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

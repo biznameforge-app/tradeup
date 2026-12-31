@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html lang="he" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>עריכת מודעה | TradeUp</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+
+            background: #f1f5f9;
+
+            min-height: 100vh;
+
+            margin: 0;
+
+        }
+
+        .edit-page {
+
+            max-width: 760px;
+
+            margin: 55px auto;
+
+            padding: 0 20px 50px;
+
+        }
+
+        .edit-header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+        }
+
+        .edit-header h1 {
+
+            color: #0f172a;
+
+            font-size: 30px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .edit-header p {
+
+            color: #64748b;
+
+            font-size: 15px;
+
+        }
+
+        .edit-card {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+
+            border: 1px solid #e2e8f0;
+
+        }
+
+        .edit-card .form-group {
+
+            margin-bottom: 22px;
+
+        }
+
+        .edit-card label {
+
+            display: block;
+
+            font-weight: 600;
+
+            color: #334155;
+
+            margin-bottom: 9px;
+
+        }
+
+        .edit-card input,
+        .edit-card select,
+        .edit-card textarea {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 13px 15px;
+
+            border: 1px solid #cbd5e1;
+
+            border-radius: 10px;
+
+            font-size: 15px;
+
+            font-family: inherit;
+
+            background: #f8fafc;
+
+            transition: 0.2s;
+
+        }
+
+        .edit-card input:focus,
+
+        .edit-card textarea:focus {
+
+            outline: none;
+
+            border-color: #2563eb;
+
+            background: white;
+
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+
+        }
+
+        .edit-card textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .edit-card .fields-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .edit-card .hidden-field {
+            display: none !important;
+        }
+
+        .save-edit-btn {
+
+            width: 100%;
+
+            padding: 15px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+        .save-edit-btn:hover {
+
+            background: #1d4ed8;
+
+        }
+
+        #edit-message {
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            font-weight: 600;
+
+        }
+
+        .back-profile {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+        }
+
+        @media (max-width: 600px) {
+
+            .edit-page {
+
+                margin-top: 30px;
+
+            }
+
+            .edit-card {
+
+                padding: 22px 18px;
+
+            }
+
+            .edit-header h1 {
+                font-size: 25px;
+            }
+
+            .edit-card .fields-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="edit-page">
+
+        <header class="edit-header">
+
+            <h1>✏️ עריכת המודעה שלך</h1>
+
+            <p>עדכן את פרטי המודעה ושמור את השינויים שלך ב־TradeUp</p>
+
+        </header>
+
+        <section class="edit-card">
+
+            <form id="edit-ad-form">
+
+                <div class="form-group">
+                    <label for="ad-title">כותרת המודעה *</label>
+                    <input type="text" id="ad-title" required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="ad-category">קטגוריה *</label>
+                    <select id="ad-category" required>
+                        <option value="">בחר קטגוריה</option>
+                        <option value="cars">רכבים פרטיים</option>
+                        <option value="motorcycles">אופנועים</option>
+                        <option value="scooters">קטנועים</option>
+                        <option value="atv">טרקטורונים ורייזרים</option>
+                        <option value="boats">כלי שיט</option>
+                        <option value="car-parts">חלפים ואביזרים לרכב</option>
+                        <option value="realestate-sell">נדל״ן למכירה</option>
+                        <option value="realestate-rent">נדל״ן להשכרה</option>
+                        <option value="commercial">נדל״ן מסחרי</option>
+                        <option value="electronics">אלקטרוניקה ומחשבים</option>
+                        <option value="appliances">מוצרי חשמל</option>
+                        <option value="phones">סלולר</option>
+                        <option value="furniture">ריהוט לבית ולגינה</option>
+                        <option value="fashion">אופנה ואביזרים</option>
+                        <option value="pets">חיות מחמד וציוד</option>
+                        <option value="sports">ספורט ופנאי</option>
+                        <option value="tools">כלי עבודה וציוד</option>
+                        <option value="games">משחקים ואספנות</option>
+                        <option value="other">שונות</option>
+                        <option value="secondhand">יד שנייה כללי</option>
+                        <option value="jobs">דרושים ועבודה</option>
+                        <option value="services">שירותים ובעלי מקצוע</option>
+                        <option value="lessons">שיעורים והדרכה</option>
+                        <option value="business">עסקים ומסחר</option>
+                    </select>
+                </div>
+
+                <div class="form-group hidden-field" id="subcategory-wrapper">
+                    <label for="ad-subcategory">תת־קטגוריה</label>
+                    <select id="ad-subcategory"><option value="">בחר תת־קטגוריה</option></select>
+                </div>
+
+                <div class="fields-grid">
+                    <div class="form-group">
+                        <label id="ad-price-label" for="ad-price">מחיר (₪) *</label>
+                        <input type="text" id="ad-price" inputmode="numeric" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-city">עיר / אזור *</label>
+                        <input type="text" id="ad-city" required>
+                    </div>
+                    <div class="form-group hidden-field" data-field="model">
+                        <label for="ad-model">דגם / סוג פריט</label>
+                        <input type="text" id="ad-model"
+                               data-required-for="cars motorcycles scooters atv electronics appliances phones">
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-phone">טלפון ליצירת קשר *</label>
+                        <input type="tel" id="ad-phone" required>
+                    </div>
+                </div>
+
+                <h2 class="section-title">פרטים לפי הקטגוריה</h2>
+                <div class="fields-grid">
+                    <div class="form-group hidden-field" data-field="manufacturer">
+                        <label for="ad-manufacturer">יצרן *</label>
+                        <input type="text" id="ad-manufacturer" maxlength="60"
+                               data-required-for="cars motorcycles scooters atv">
+                    </div>
+                    <div class="form-group hidden-field" data-field="vehicle">
+                        <label for="ad-year">שנתון</label>
+                        <select id="ad-year" data-required-for="cars motorcycles scooters atv">
+                            <option value="">בחר שנתון</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden-field" data-field="vehicle">
+                        <label for="ad-hand">יד</label>
+                        <select id="ad-hand" data-required-for="cars motorcycles scooters atv">
+                            <option value="">בחר יד</option><option value="1">יד ראשונה</option>
+                            <option value="2">יד שנייה</option><option value="3">יד שלישית</option>
+                            <option value="4">יד רביעית</option><option value="5">יד חמישית ומעלה</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden-field" data-field="car-km">
+                        <label for="ad-km">קילומטראז׳</label><input type="text" id="ad-km" inputmode="numeric" maxlength="9">
+                    </div>
+                    <div class="form-group hidden-field" data-field="engine">
+                        <label for="ad-engine">נפח מנוע (סמ״ק)</label><input type="text" id="ad-engine" inputmode="numeric" maxlength="9">
+                    </div>
+                    <div class="form-group hidden-field" data-field="atv-hours">
+                        <label for="ad-hours">שעות מנוע</label><input type="text" id="ad-hours" inputmode="numeric" maxlength="9">
+                    </div>
+                    <div class="form-group hidden-field" data-field="atv-drive">
+                        <label for="ad-drive">סוג הנעה</label>
+                        <select id="ad-drive">
+                            <option value="">בחר</option><option value="2X4">2X4</option>
+                            <option value="4X4">4X4</option><option value="הנעה אחורית">הנעה אחורית</option>
+                            <option value="הנעה קדמית">הנעה קדמית</option><option value="חשמלית">חשמלית</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden-field" data-field="realestate">
+                        <label for="ad-rooms">מספר חדרים</label><input type="number" id="ad-rooms" min="0" step="0.5">
+                    </div>
+                    <div class="form-group hidden-field" data-field="realestate">
+                        <label for="ad-area">שטח (מ״ר)</label><input type="text" id="ad-area" inputmode="numeric" maxlength="9">
+                    </div>
+                    <div class="form-group hidden-field" data-field="realestate">
+                        <label for="ad-floor">קומה</label><input type="number" id="ad-floor">
+                    </div>
+                    <div class="form-group hidden-field" data-field="realestate">
+                        <label for="ad-property-type">סוג הנכס</label>
+                        <select id="ad-property-type"
+                                data-required-for="realestate-sell realestate-rent commercial">
+                            <option value="">בחר</option><option value="דירה">דירה</option>
+                            <option value="בית פרטי">בית פרטי</option><option value="יחידת דיור">יחידת דיור</option>
+                            <option value="מגרש">מגרש</option><option value="משרד">משרד</option>
+                            <option value="חנות">חנות</option><option value="מחסן">מחסן</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden-field" data-field="realestate">
+                        <label for="ad-neighborhood">שכונה</label>
+                        <input type="text" id="ad-neighborhood" maxlength="100">
+                    </div>
+                    <div class="form-group hidden-field" data-field="condition">
+                        <label for="ad-condition">מצב המוצר</label>
+                        <select id="ad-condition"
+                                data-required-for="electronics appliances phones furniture">
+                            <option value="">בחר</option><option value="חדש">חדש</option>
+                            <option value="כמו חדש">כמו חדש</option>
+                            <option value="משומש - מצב טוב">משומש - מצב טוב</option>
+                            <option value="דרוש תיקון">דרוש תיקון</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden-field" data-field="electronics">
+                        <label for="ad-product-type">סוג מוצר *</label>
+                        <input type="text" id="ad-product-type" maxlength="80"
+                               data-required-for="electronics appliances phones">
+                    </div>
+                    <div class="form-group hidden-field" data-field="electronics">
+                        <label for="ad-brand">מותג *</label>
+                        <input type="text" id="ad-brand" maxlength="60"
+                               data-required-for="electronics appliances phones">
+                    </div>
+                    <div class="form-group hidden-field" data-field="electronics">
+                        <label for="ad-warranty">אחריות</label>
+                        <input type="text" id="ad-warranty" maxlength="80"
+                               placeholder="לדוגמה: 12 חודשים">
+                    </div>
+                    <div class="form-group hidden-field" data-field="furniture">
+                        <label for="ad-furniture-type">סוג רהיט *</label>
+                        <input type="text" id="ad-furniture-type" maxlength="80"
+                               data-required-for="furniture">
+                    </div>
+                    <div class="form-group hidden-field" data-field="furniture">
+                        <label for="ad-dimensions">מידות</label>
+                        <input type="text" id="ad-dimensions" maxlength="100"
+                               placeholder="לדוגמה: רוחב 180, עומק 80, גובה 75 ס״מ">
+                    </div>
+                    <div class="form-group hidden-field" data-field="pets">
+                        <label for="ad-breed">גזע / סוג</label><input type="text" id="ad-breed">
+                    </div>
+                    <div class="form-group hidden-field" data-field="pets">
+                        <label for="ad-pet-species">סוג בעל חיים</label>
+                        <select id="ad-pet-species" data-required-for="pets">
+                            <option value="">בחר</option>
+                            <option value="כלב">כלב</option><option value="חתול">חתול</option>
+                            <option value="ארנב">ארנב</option><option value="ציפור">ציפור</option>
+                            <option value="דג">דג</option><option value="זוחל">זוחל</option>
+                            <option value="מכרסם">מכרסם</option><option value="סוס">סוס</option>
+                            <option value="אחר">אחר</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden-field" data-field="pets">
+                        <label for="ad-pet-age">גיל</label><input type="text" id="ad-pet-age">
+                    </div>
+                    <div class="form-group hidden-field" data-field="pets">
+                        <label for="ad-pet-gender">מין</label>
+                        <select id="ad-pet-gender">
+                            <option value="">בחר</option><option value="זכר">זכר</option><option value="נקבה">נקבה</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden-field" data-field="pets">
+                        <label for="ad-pet-vaccinated">חיסונים</label>
+                        <select id="ad-pet-vaccinated">
+                            <option value="">לא צוין</option><option value="מחוסן">מחוסן</option>
+                            <option value="לא מחוסן">לא מחוסן</option><option value="חיסונים חלקיים">חיסונים חלקיים</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden-field" data-field="pets">
+                        <label for="ad-pet-cage">כלוב / ציוד נלווה</label><input type="text" id="ad-pet-cage">
+                    </div>
+                    <div class="form-group hidden-field" data-field="pets">
+                        <label for="ad-pet-details">פרטים נוספים</label>
+                        <textarea id="ad-pet-details" maxlength="300"></textarea>
+                    </div>
+                    <div class="form-group hidden-field" data-field="jobs">
+                        <label for="ad-job-type">סוג משרה</label>
+                        <select id="ad-job-type">
+                            <option value="">בחר</option><option value="משרה מלאה">משרה מלאה</option>
+                            <option value="משרה חלקית">משרה חלקית</option>
+                            <option value="עבודה זמנית">עבודה זמנית</option><option value="פרילנס">פרילנס</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group hidden-field" data-field="license">
+                    <label for="ad-license">מספר רישוי (פרטי)</label>
+                    <input type="text" id="ad-license" maxlength="8"
+                           data-required-for="cars motorcycles scooters atv">
+                </div>
+
+                <div class="form-group">
+                    <label for="ad-image">תמונה ראשית</label>
+                    <select id="ad-image">
+                        <option value="">ללא תמונה</option>
+                        <option value="images/cars.jpg">רכב</option>
+                        <option value="images/mt07.jpg">אופנוע</option>
+                        <option value="images/atv.jpg">טרקטורון</option>
+                        <option value="images/realestate.jpg">נדל״ן</option>
+                        <option value="images/ps5.jpg">אלקטרוניקה</option>
+                        <option value="images/furniture.jpg">ריהוט</option>
+                        <option value="images/husky.jpg">חיות מחמד</option>
+                    </select>
+                    <label for="ad-upload" style="margin-top:12px;">או העלו תמונות מהמכשיר</label>
+                    <input type="file" id="ad-upload" accept="image/jpeg,image/png,image/webp" multiple>
+                    <button type="button" id="clear-ad-upload" class="clear-upload-btn">
+                        נקה קבצים שנבחרו
+                    </button>
+                    <div id="existing-ad-images" class="existing-ad-images" aria-label="תמונות שמורות במודעה"></div>
+                    <div id="ad-image-preview" class="ad-image-preview"></div>
+                    <p class="image-limit-note">
+                        העלאת תמונות מהמכשיר עדיין אינה פעילה; התמונה הקיימת נשמרת בעריכה.
+                    </p>
+                    <p class="image-limit-note">עד 5 תמונות למודעה, עד 5MB לתמונה.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="ad-desc">תיאור המודעה *</label>
+                    <textarea id="ad-desc" maxlength="450" required></textarea>
+                </div>
+
+                <button type="submit" class="save-edit-btn">
+                    שמירת השינויים
+                </button>
+
+            </form>
+
+            <p id="edit-message"></p>
+
+            <a href="profile.html" class="back-profile">← חזרה לפרופיל שלי</a>
+
+        </section>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

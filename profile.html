@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html lang="he" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>האזור האישי VIP - TradeUp</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+
+/* TRADEUP - PREMIUM PERSONAL AREA */
+
+body {
+
+    background: #f3f6fc !important;
+
+    color: #172033 !important;
+
+}
+
+/* HEADER */
+
+header {
+
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #e5eaf2 !important;
+
+    box-shadow: 0 3px 18px rgba(20, 40, 80, .05) !important;
+
+}
+
+.logo {
+
+    color: #172554 !important;
+
+    text-shadow: none !important;
+
+    font-weight: 900 !important;
+
+}
+
+/* PROFILE HERO */
+
+.profile-hero {
+
+    max-width: 1200px;
+
+    margin: 35px auto 45px !important;
+
+    padding: 55px 25px !important;
+
+    text-align: center !important;
+
+    border-radius: 24px !important;
+
+    background: linear-gradient(120deg, #172554, #3156a5) !important;
+
+    box-shadow: 0 12px 35px rgba(23, 37, 84, .15) !important;
+
+    border: none !important;
+
+}
+
+.profile-avatar {
+
+    width: 95px;
+
+    height: 95px;
+
+    margin: 0 auto 18px !important;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(255,255,255,.13);
+
+    border: 1px solid rgba(255,255,255,.2);
+
+    border-radius: 50%;
+
+    font-size: 48px !important;
+
+    animation: none !important;
+
+}
+
+.profile-hero h1 {
+
+    color: #ffffff !important;
+
+    font-size: 32px !important;
+
+    font-weight: 800 !important;
+
+    text-shadow: none !important;
+
+}
+
+.vip-tag {
+
+    background: rgba(255,255,255,.14) !important;
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    color: #ffffff !important;
+
+    padding: 8px 22px !important;
+
+    border-radius: 30px !important;
+
+    box-shadow: none !important;
+
+}
+
+/* ADS SECTION */
+
+.feed-section h2 {
+
+    color: #172554 !important;
+
+    font-size: 25px !important;
+
+    border-right: 4px solid #3988ff !important;
+
+    padding-right: 14px !important;
+
+    text-shadow: none !important;
+
+    margin-bottom: 28px !important;
+
+}
+
+/* MY AD CARDS */
+
+#my-ads-container .ad-card {
+
+    background: #ffffff !important;
+
+    border: 1px solid #e5eaf2 !important;
+
+    border-radius: 16px !important;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 18px rgba(20, 40, 80, .06) !important;
+
+    transition: transform .2s ease, box-shadow .2s ease !important;
+
+}
+
+#my-ads-container .ad-card:hover {
+
+    transform: translateY(-5px) !important;
+
+    box-shadow: 0 12px 28px rgba(20, 40, 80, .12) !important;
+
+    border-color: #c8d8f5 !important;
+
+}
+
+#my-ads-container .ad-card h3 {
+
+    color: #172554 !important;
+
+    font-size: 18px !important;
+
+}
+
+#my-ads-container .ad-card p {
+
+    color: #64748b !important;
+
+}
+
+#my-ads-container .ad-model {
+
+    color: #64748b !important;
+
+}
+
+#my-ads-container .ad-location {
+
+    color: #64748b !important;
+
+}
+
+#my-ads-container .ad-price {
+
+    color: #2563eb !important;
+
+    font-weight: 800 !important;
+
+}
+
+/* BUTTONS */
+
+.btn-back {
+
+    background: #f1f5fb !important;
+
+    color: #172554 !important;
+
+    border: 1px solid #e1e8f2 !important;
+
+}
+
+.btn-back:hover {
+
+    background: #e5edfa !important;
+
+    color: #2563eb !important;
+
+    box-shadow: none !important;
+
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .profile-hero {
+
+        margin: 20px 12px 30px !important;
+
+        padding: 38px 15px !important;
+
+    }
+
+    .profile-hero h1 {
+
+        font-size: 25px !important;
+
+    }
+
+    header {
+
+        flex-wrap: wrap;
+
+        gap: 12px;
+
+    }
+
+}
+
+/* PROFILE AREA FIX */
+
+.profile-hero {
+
+    min-height: 0 !important;
+
+    height: auto !important;
+
+    padding: 35px 20px !important;
+
+    margin: 25px auto 35px !important;
+
+}
+
+.profile-avatar {
+
+    width: 75px !important;
+
+    height: 75px !important;
+
+    font-size: 38px !important;
+
+    margin: 0 auto 12px !important;
+
+}
+
+.profile-hero h1 {
+
+    margin: 10px 0 !important;
+
+    font-size: 28px !important;
+
+}
+
+.profile-hero .vip-tag {
+
+    display: inline-flex !important;
+
+    width: fit-content !important;
+
+    max-width: 220px !important;
+
+    margin: 12px auto 0 !important;
+
+    padding: 7px 22px !important;
+
+}
+
+/* PERSONAL AREA - UNIFIED BUTTONS */
+
+header nav {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    gap: 12px !important;
+
+    flex-wrap: wrap;
+
+}
+
+header nav a,
+
+header nav button {
+
+    background: #172554 !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #3156a5 !important;
+
+    border-radius: 12px !important;
+
+    padding: 12px 22px !important;
+
+    font-size: 15px !important;
+
+    font-weight: 700 !important;
+
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+
+    transition: all .2s ease !important;
+
+    margin: 0 !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+}
+
+header nav a:hover,
+
+header nav button:hover {
+
+    background: #3156a5 !important;
+
+    border-color: #60a5fa !important;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(49, 86, 165, .2);
+
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- סרגל ניווט עליון -->
+
+    <header>
+
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">TradeUp</div>
+
+        <nav>
+
+         <a href="index.html" class="btn-primary btn-back" style="margin-left: 10px; text-decoration: none; padding: 10px 20px; border-radius: 25px; font-weight: bold; display: inline-block;">חזרה לדף הבית 🏠</a>
+
+
+            <a href="create-ad.html" class="btn-primary" style="text-decoration: none; padding: 10px 20px; border-radius: 25px; font-weight: bold; display: inline-block;">פרסם מודעה +</a>
+            <a href="favorites.html" class="btn-primary" style="text-decoration:none;padding:10px 20px;border-radius:25px;font-weight:bold;">מועדפים ♡</a>
+            <a href="messages.html" class="btn-primary" style="text-decoration:none;padding:10px 20px;border-radius:25px;font-weight:bold;">הודעות 💬</a>
+
+            <button id="logout-btn" class="btn-primary" style="background: #3156a5; border: none; cursor: pointer; padding: 10px 20px; border-radius: 25px; font-weight: bold; margin-right: 10px;">
+
+    התנתקות 🚪
+
+</button>
+
+        </nav>
+
+
+    </header>
+
+
+    <!-- פרופיל משתמש VIP מטורף -->
+
+    <section class="profile-hero">
+
+        <div class="profile-avatar">👤</div>
+
+      <h1 id="welcome-title">שלום, טוען משתמש...</h1>
+
+        <div class="vip-tag">אזור אישי</div>
+
+    </section>
+
+
+    <!-- המודעות שלי -->
+
+    <main class="feed-section" style="max-width: 1200px; margin: 0 auto; padding: 0 20px; padding-bottom: 50px;">
+
+        <h2>המודעות הפעילות שלי</h2>
+
+        <div id="my-ads-container" class="ads-grid">
+
+            <p class="loading-text" style="color: #64748b;">טוען את המודעות שלך מהמערכת...</p>
+
+        </div>
+
+    </main>
+
+    <nav aria-label="קישורים לאזור האישי"
+         style="max-width:1200px;margin:-20px auto 40px;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="favorites.html" style="padding:12px 18px;border-radius:10px;background:#eef4fc;color:#315d96;text-decoration:none;font-weight:700;">המועדפים שלי</a>
+        <a href="messages.html" style="padding:12px 18px;border-radius:10px;background:#eef4fc;color:#315d96;text-decoration:none;font-weight:700;">כל השיחות והודעות</a>
+    </nav>
+
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="firebase-config.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
