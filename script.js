@@ -1620,10 +1620,11 @@ function initTradeUpChat(ad) {
     let unsubscribeMessages = null;
     let directChatEnabled = false;
 
-    function openPanel() {
-        panel.hidden = false;
-        input.focus();
-    }
+  function openPanel() {
+    panel.hidden = false;
+    panel.style.display = 'flex';
+    input.focus();
+}
 const openSellerChatButton = document.getElementById('open-seller-chat');
 
 if (openSellerChatButton) {
