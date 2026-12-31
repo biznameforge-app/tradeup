@@ -746,6 +746,7 @@ async function sendPasswordReset() {
         await firebase.auth().sendPasswordResetEmail(email);
         showTradeUpNotification('נשלח אימייל לשחזור הסיסמה אם החשבון קיים.', 'success');
     } catch (error) {
+        console.error('Password Reset Error:', error.code, error.message);
         const message = error.code === 'auth/invalid-email'
             ? 'כתובת האימייל אינה תקינה.'
             : 'לא הצלחנו לשלוח בקשת שחזור.';

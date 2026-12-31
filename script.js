@@ -1624,7 +1624,13 @@ function initTradeUpChat(ad) {
         panel.hidden = false;
         input.focus();
     }
+const openSellerChatButton = document.getElementById('open-seller-chat');
 
+if (openSellerChatButton) {
+    openSellerChatButton.addEventListener('click', () => {
+        openPanel();
+    });
+}
     launcher.addEventListener('click', openPanel);
     closeButton.addEventListener('click', () => {
         panel.hidden = true;
@@ -1652,14 +1658,32 @@ function initTradeUpChat(ad) {
         const conversationRef = db.collection('conversations').doc(conversationId);
 
         try {
-            await conversationRef.set({
-                adId: String(ad.id),
-                sellerId: ad.userId,
-                buyerId: user.uid,
-                participants: [ad.userId, user.uid],
-                title: ad.title || '',
-                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
+           const existingConversation = await conversationRef.get();
+
+if (existingConversation.exists) {
+    const data = existingConversation.data();
+
+    const validConversation =
+        data.adId === String(ad.id) &&
+        data.buyerId === user.uid &&
+        data.sellerId === ad.userId &&
+        data.participants.includes(user.uid) &&
+        data.participants.includes(ad.userId);
+
+    if (!validConversation) {
+        throw new Error('Conversation participants mismatch');
+    }
+
+} else {
+    await conversationRef.set({
+        adId: String(ad.id),
+        sellerId: ad.userId,
+        buyerId: user.uid,
+        participants: [ad.userId, user.uid],
+        title: ad.title || '',
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+}
 
             unsubscribeMessages = conversationRef
                 .collection('messages')
