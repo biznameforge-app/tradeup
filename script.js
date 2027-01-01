@@ -1753,8 +1753,7 @@ if (openSellerChatButton) {
     });
 }
     launcher.addEventListener('click', openPanel);
-  closeButton.addEventListener('click', () => { console.log('CLOSE CLICKED'); panel.hidden = true; panel.style.display = 'none'; });
-
+['click', 'touchend'].forEach(event => closeButton.addEventListener(event, (e) => { e.preventDefault(); e.stopPropagation(); panel.hidden = true; panel.style.display = 'none'; }));
 
     firebase.auth().onAuthStateChanged(async user => {
         console.log('בדיקת מודעה:', { user: user?.uid, adUserId: ad.userId, isDemo: ad.isDemo, adId: ad.id });
