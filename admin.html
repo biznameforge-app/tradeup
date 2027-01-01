@@ -459,7 +459,7 @@
                     .get();
 
                 if (!adminDoc.exists
-                    || adminDoc.data().role !== "admin"
+                  || adminDoc.data().role !== "מנהל"
                     || adminDoc.data().active !== true) {
 
                     showTradeUpNotification("אין לך הרשאת מנהל.", "error");
