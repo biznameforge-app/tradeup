@@ -3536,10 +3536,14 @@ img[src=""] {
 }
 
 .conversation-thread-messages {
-    min-height: 400px;
-    max-height: 520px;
+    min-height: 0;
+
+    height: 100%;
+
     overflow-y: auto;
+
     padding: 16px;
+
     background: #f6f8fb;
 }
 
@@ -3638,26 +3642,9 @@ img[src=""] {
 #unread-messages-badge[hidden] {
     display: none;
 }
-@media (max-width: 750px) {
-
-    .conversation-thread {
-        display: flex;
-        flex-direction: column;
-        height: 70vh;
-        min-height: 420px;
-    }
-
-    .conversation-thread-messages {
-        flex: 1;
-        min-height: 0;
-        max-height: none;
-        overflow-y: auto;
-    }
-
-    .conversation-send-form {
-        flex-shrink: 0;
-        margin-top: auto;
-        background: #ffffff;
-    }
-
+#tradeup-chat-close {
+    position: relative;
+    z-index: 10002;
+    cursor: pointer;
+    pointer-events: auto;
 }

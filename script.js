@@ -1727,6 +1727,7 @@ function initTradeUpChat(ad) {
     const launcher = document.getElementById('tradeup-chat-launcher');
     const panel = document.getElementById('tradeup-chat-panel');
     const closeButton = document.getElementById('tradeup-chat-close');
+    console.log('CLOSE BUTTON:', closeButton);
     const form = document.getElementById('tradeup-chat-form');
     const input = document.getElementById('tradeup-chat-input');
     const messages = document.getElementById('tradeup-chat-messages');
@@ -1752,13 +1753,7 @@ if (openSellerChatButton) {
     });
 }
     launcher.addEventListener('click', openPanel);
-    closeButton.addEventListener('click', () => {
-        panel.hidden = true;
-        if (unsubscribeMessages) {
-            unsubscribeMessages();
-            unsubscribeMessages = null;
-        }
-    });
+  closeButton.addEventListener('click', () => { console.log('CLOSE CLICKED'); panel.hidden = true; panel.style.display = 'none'; });
 
 
     firebase.auth().onAuthStateChanged(async user => {
