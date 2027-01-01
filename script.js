@@ -1752,9 +1752,17 @@ if (openSellerChatButton) {
         openPanel();
     });
 }
-    launcher.addEventListener('click', openPanel);
-closeButton.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); panel.style.setProperty('display', 'none', 'important'); panel.hidden = true; });    firebase.auth().onAuthStateChanged(async user => {
-        console.log('בדיקת מודעה:', { user: user?.uid, adUserId: ad.userId, isDemo: ad.isDemo, adId: ad.id });
+  launcher.addEventListener('click', openPanel);
+
+closeButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    panel.style.setProperty('display', 'none', 'important');
+    panel.hidden = true;
+});
+
+firebase.auth().onAuthStateChanged(async user => {
+    console.log('בדיקת מודעה:', { user: user?.uid, adUserId: ad.userId, isDemo: ad.isDemo, adId: ad.id });
         if (!user || ad.isDemo || !ad.userId || user.uid === ad.userId) {
             title.textContent = 'בוט תמיכה';
             subtitle.textContent = 'מענה אוטומטי ומידע ראשוני';
