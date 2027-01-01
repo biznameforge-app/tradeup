@@ -3395,6 +3395,10 @@ img[src=""] {
     color: #ffffff;
     font-size: 24px;
     cursor: pointer;
+    position: relative;
+z-index: 10005;
+pointer-events: auto;
+touch-action: manipulation;
 }
 
 .tradeup-chat-messages {
