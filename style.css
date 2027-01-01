@@ -3363,6 +3363,7 @@ img[src=""] {
     overflow: hidden;
     background: #ffffff;
     box-shadow: 0 22px 60px rgba(15, 23, 42, .25);
+    flex-direction: column;
 }
 
 .tradeup-chat-header {
@@ -3397,12 +3398,12 @@ img[src=""] {
 }
 
 .tradeup-chat-messages {
-    height: calc(100% - 132px);
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding: 14px;
     background: #f6f8fb;
 }
-
 .tradeup-chat-message {
     max-width: 82%;
     margin-bottom: 9px;
@@ -3607,4 +3608,56 @@ img[src=""] {
     .conversation-thread {
         min-height: 420px;
     }
+}
+#unread-messages-badge {
+    background: #e53935;
+
+    color: white;
+
+    border-radius: 50%;
+
+    min-width: 20px;
+
+    height: 20px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    margin-right: 5px;
+
+    padding: 0 5px;
+}
+
+#unread-messages-badge[hidden] {
+    display: none;
+}
+@media (max-width: 750px) {
+
+    .conversation-thread {
+        display: flex;
+        flex-direction: column;
+        height: 70vh;
+        min-height: 420px;
+    }
+
+    .conversation-thread-messages {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+    }
+
+    .conversation-send-form {
+        flex-shrink: 0;
+        margin-top: auto;
+        background: #ffffff;
+    }
+
 }

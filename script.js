@@ -717,6 +717,113 @@ async function initFavoritesPage() {
     favoriteAds.forEach(ad => container.appendChild(createAdCard(ad)));
 }
 
+
+function initUnreadMessagesBadge() {
+    const badge = document.getElementById('unread-messages-badge');
+
+    if (!badge) return;
+
+    let unsubscribeConversations = null;
+    let messageListeners = new Map();
+    let unreadCounts = new Map();
+
+    function updateBadge() {
+        const total = Array.from(unreadCounts.values())
+            .reduce((sum, count) => sum + count, 0);
+
+        badge.textContent = total > 99 ? '99+' : String(total);
+        badge.hidden = total === 0;
+    }
+
+    firebase.auth().onAuthStateChanged(user => {
+        if (unsubscribeConversations) {
+            unsubscribeConversations();
+            unsubscribeConversations = null;
+        }
+
+        messageListeners.forEach(listener => listener.unsubscribe());
+        messageListeners.clear();
+        unreadCounts.clear();
+        updateBadge();
+
+        if (!user) return;
+
+        unsubscribeConversations = db.collection('conversations')
+            .where('participants', 'array-contains', user.uid)
+            .onSnapshot(snapshot => {
+                const activeIds = new Set();
+
+                snapshot.forEach(doc => {
+                    const conversation = doc.data();
+                    const isBuyer = conversation.buyerId === user.uid;
+
+                    const readAt = isBuyer
+                        ? conversation.lastReadAtBuyer
+                        : conversation.lastReadAtSeller;
+
+                    const readAtMillis = readAt && readAt.toMillis
+                        ? readAt.toMillis()
+                        : 0;
+
+                    activeIds.add(doc.id);
+
+                    const existing = messageListeners.get(doc.id);
+
+                    if (existing && existing.readAtMillis === readAtMillis) {
+                        return;
+                    }
+
+                    if (existing) {
+                        existing.unsubscribe();
+                        messageListeners.delete(doc.id);
+                    }
+
+                    unreadCounts.delete(doc.id);
+
+                    const readTimestamp = firebase.firestore.Timestamp
+                        .fromMillis(readAtMillis);
+
+                    const unsubscribe = db.collection('conversations')
+                        .doc(doc.id)
+                        .collection('messages')
+                        .where('createdAt', '>', readTimestamp)
+                        .onSnapshot(messagesSnapshot => {
+                            let unread = 0;
+
+                            messagesSnapshot.forEach(messageDoc => {
+                                if (messageDoc.data().senderId !== user.uid) {
+                                    unread++;
+                                }
+                            });
+
+                            unreadCounts.set(doc.id, unread);
+                            updateBadge();
+                        }, error => {
+                            console.error('Unread messages error:', error);
+                        });
+
+                    messageListeners.set(doc.id, {
+                        unsubscribe,
+                        readAtMillis
+                    });
+                });
+
+                messageListeners.forEach((listener, id) => {
+                    if (!activeIds.has(id)) {
+                        listener.unsubscribe();
+                        messageListeners.delete(id);
+                        unreadCounts.delete(id);
+                    }
+                });
+
+                updateBadge();
+
+            }, error => {
+                console.error('Conversation badge error:', error);
+            });
+    });
+}
+
 function initMessagesPage() {
     const list = document.getElementById('conversation-list');
     const threadTitle = document.getElementById('conversation-thread-title');
@@ -764,6 +871,18 @@ function initMessagesPage() {
 
                 button.addEventListener('click', () => {
                     activeConversationId = doc.id;
+                    const readField = conversation.buyerId === user.uid
+    ? 'lastReadAtBuyer'
+    : 'lastReadAtSeller';
+
+db.collection('conversations')
+    .doc(doc.id)
+    .update({
+        [readField]: firebase.firestore.FieldValue.serverTimestamp()
+    })
+    .catch(error => {
+        console.error('Mark messages as read error:', error);
+    });
                     threadTitle.textContent =
                         conversation.title || 'שיחה על מודעה';
                     threadMessages.innerHTML =
@@ -1641,13 +1760,15 @@ if (openSellerChatButton) {
         }
     });
 
-    appendTradeUpChatMessage('שלום! אני בוט התמיכה של TradeUp. במה אפשר לעזור?', 'support');
 
     firebase.auth().onAuthStateChanged(async user => {
+        console.log('בדיקת מודעה:', { user: user?.uid, adUserId: ad.userId, isDemo: ad.isDemo, adId: ad.id });
         if (!user || ad.isDemo || !ad.userId || user.uid === ad.userId) {
             title.textContent = 'בוט תמיכה';
             subtitle.textContent = 'מענה אוטומטי ומידע ראשוני';
             directChatEnabled = false;
+            messages.innerHTML = '';
+appendTradeUpChatMessage('שלום! אני בוט התמיכה של TradeUp. במה אפשר לעזור?', 'support');
             return;
         }
 
@@ -1659,17 +1780,25 @@ if (openSellerChatButton) {
         const conversationRef = db.collection('conversations').doc(conversationId);
 
         try {
+            console.log('בודק שיחה קיימת:', conversationId);
            const existingConversation = await conversationRef.get();
+           console.log('משתמש מחובר:', user.uid);
+console.log('מזהה מוכר:', ad.userId);
+console.log('מזהה מודעה:', ad.id);
+console.log('שיחה קיימת:', existingConversation.exists);
 
 if (existingConversation.exists) {
     const data = existingConversation.data();
 
-    const validConversation =
-        data.adId === String(ad.id) &&
-        data.buyerId === user.uid &&
-        data.sellerId === ad.userId &&
-        data.participants.includes(user.uid) &&
-        data.participants.includes(ad.userId);
+   console.log('נתוני השיחה:', data);
+
+const validConversation =
+    data.adId === String(ad.id) &&
+    data.buyerId === user.uid &&
+data.sellerId === ad.userId &&
+    data.participants.includes(user.uid) &&
+    data.participants.includes(ad.userId);
+
 
     if (!validConversation) {
         throw new Error('Conversation participants mismatch');
@@ -1710,6 +1839,8 @@ if (existingConversation.exists) {
             title.textContent = 'בוט תמיכה';
             subtitle.textContent = 'צ׳אט המוכר אינו זמין כרגע';
             console.error('Conversation initialization error:', error);
+            console.error('קוד שגיאה:', error.code);
+console.error('פרטי שגיאה:', error.message);
         }
     });
 
@@ -2101,10 +2232,12 @@ async function loadAdsFromFirebase() {
         await loadAdsFromFirebase();
     }
 
-    initFavoritesPage();
+     initFavoritesPage();
     initMessagesPage();
+    initUnreadMessagesBadge();
     displayMyAds();
     initProductPage();
+
 })();
 
 /* ==========================================
@@ -2125,6 +2258,9 @@ function initEditAdPage() {
     }
 
     firebase.auth().onAuthStateChanged(async user => {
+        console.log('משתמש מחובר UID:', user?.uid);
+console.log('בעל המודעה UID:', ad.userId);
+console.log('מזהה מודעה:', ad.id);
         if (!user) {
             if (message) message.textContent = 'יש להתחבר כדי לערוך מודעה';
             return;
